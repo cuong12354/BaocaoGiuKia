@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Buoi7.Models.Course>
+
+@{
+    ViewData["Title"] = "Danh sách học phần";
+}
+
+<h2 class="text-center mb-4">Danh sách học phần</h2>
+
+<form method="get" class="d-flex justify-content-center mb-4">
+    <input type="text" name="searchString" class="form-control w-50" placeholder="Nhập tên học phần cần tìm..." />
+    <button type="submit" class="btn btn-primary ms-2">Tìm kiếm</button>
+</form>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100 border-0 rounded-3">
+
+                <!-- ẢNH -->
+                <img src="@item.Image" class="card-img-top"
+                     style="height:180px; object-fit:cover;" />
+
+                <div class="card-body">
+                    <h5 class="card-title text-primary">@item.Name</h5>
+
+                    <p class="mb-2">
+                        <strong>Giảng viên:</strong> @item.Lecturer <br />
+                        <strong>Số tín chỉ:</strong>
+                        <span class="badge bg-info text-dark">@item.Credits</span>
+                    </p>
+
+                    <!-- ENROLL -->
+                    <a asp-controller="Enrollment"
+                       asp-action="Enroll"
+                       asp-route-id="@item.Id"
+                       class="btn btn-success w-100">
+                        Enroll
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

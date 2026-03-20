@@ -1,0 +1,47 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+.enroll-btn {
+    background-color: #198754; /* xanh lá Bootstrap */
+    color: white;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+    .enroll-btn:hover {
+        background-color: #157347;
+        color: white;
+    }
+body {
+    background-color: #f8f9fa;
+}
+.card {
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
